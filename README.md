@@ -136,6 +136,6 @@ Open:
 
 ## 🚢 Deployment
 
-Pushes to `main` are built and deployed to dev and preprod automatically. Prod
-deploys after approval. See [CLAUDE.md](CLAUDE.md) and the
+Merging to `main` builds the app and deploys it to dev, preprod and prod
+automatically. See [CLAUDE.md](CLAUDE.md) and the
 [infrastructure repo](https://github.com/Kaptajn-Kasper/infrastructure).

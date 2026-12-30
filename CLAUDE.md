@@ -12,6 +12,7 @@ Angular-based map guessing game. Built and deployed by the shared pipeline in th
 - `docker/40-runtime-config.sh` — writes `/tmp/config.js` from `MAPTILER_KEY` at container start
 - `nginx/production.nginx.conf` — nginx config for the production image
 - `Dockerfile.dev`, `docker-compose.dev.yml` — local development with live reload
+- `.github/workflows/ci.yml` — PR checks; the gate before an automatic prod deploy
 - `.github/workflows/pipeline.yml` — calls the infrastructure repo's reusable pipeline
 
 ## Deployment
@@ -19,7 +20,11 @@ Angular-based map guessing game. Built and deployed by the shared pipeline in th
 Do not deploy manually. The pipeline does it:
 
 - Push to `main` builds `ghcr.io/kaptajn-kasper/map-guesser-game`, deploys dev, then
-  preprod, then waits for approval on the `prod` environment.
+  preprod, then prod. There is no manual approval: **merging a PR ships it to prod.**
+- Every PR must pass `.github/workflows/ci.yml` (unit tests, image build, container
+  smoke test) before merging.
+- Each deploy waits for the container's health check. If it fails, the previous image
+  is restored and the later environments are not deployed.
 - Run the `pipeline` workflow manually from another branch to deploy that branch to dev.
 
 The compose file, hostnames and server-side config live in the infrastructure repo
