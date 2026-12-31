@@ -39,6 +39,11 @@ jobs:
           curl -fsS http://127.0.0.1:8080/config.js | grep -q 'ci-key'
           bundle=$(grep -o 'main-[A-Za-z0-9]*\.js' index.html | head -n1)
           curl -fsS -o /dev/null "http://127.0.0.1:8080/$bundle"
+          for path in / /config.js "/$bundle"; do
+            headers=$(curl -fsSI "http://127.0.0.1:8080$path")
+            grep -qi '^x-content-type-options: nosniff' <<<"$headers"
+            grep -qi '^x-frame-options: sameorigin' <<<"$headers"
+          done
 
       # Plays the game in a browser against the image that will be deployed.
       - name: End-to-end tests
