@@ -34,7 +34,7 @@
         [class.porthole--correct]="game.gameState() === 'correct'"
         [class.porthole--wrong]="game.gameState() === 'wrong'"
       >
-        <app-map [city]="game.currentCity()" [style]="game.style()" />
+        <app-map [city]="game.currentCity()" [style]="mapStyle" />
       </div>
       @if (game.gameState() === 'correct') {
       <span class="tag tag--feedback tag--right" role="status">{{ 'GAME.CORRECT' | translate }}</span>

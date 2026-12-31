@@ -42,4 +42,4 @@ the MapTiler dashboard by restricting it to these HTTP referrers:
 - `src/index.html` loads `config.js` before the app bundle.
 - `src/app/app-config.ts` reads `window.__APP_CONFIG__`.
 - The style JSON files in `src/assets/styles/` contain `{MAPTILER_KEY}`
-  placeholders that `GameService` replaces with the key.
+  placeholders that `src/app/components/map/map-style.ts` replaces with the key.

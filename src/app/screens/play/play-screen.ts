@@ -1,6 +1,7 @@
 import { Component, HostListener, computed, effect, inject } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import confetti from 'canvas-confetti';
+import { mapStyle } from '../../components/map/map-style';
 import { MapComponent } from '../../components/map/map.component';
 import { GameService } from '../../services/game.service';
 
@@ -14,6 +15,7 @@ const BRAND_CONFETTI = ['#d0b1e3', '#abdee5', '#5b426c', '#0099e5', '#8bc6d4', '
 })
 export class PlayScreen {
   readonly game = inject(GameService);
+  readonly mapStyle = mapStyle;
   readonly choiceTilts = [-1.5, 1, 1.2, -1];
 
   /** Round-by-round strip: one slot per round. */

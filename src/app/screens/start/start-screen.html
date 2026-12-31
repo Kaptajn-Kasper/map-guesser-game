@@ -42,10 +42,10 @@
       <button
         type="button"
         class="sticker"
-        [class.sticker--on]="game.difficulty() === d"
-        [attr.aria-pressed]="game.difficulty() === d"
+        [class.sticker--on]="settings.difficulty() === d"
+        [attr.aria-pressed]="settings.difficulty() === d"
         [style.--tilt]="difficultyTilts[d] + 'deg'"
-        (click)="game.setDifficulty(d)"
+        (click)="settings.setDifficulty(d)"
       >
         {{ 'CONTROLS.DIFFICULTY_' + d.toUpperCase() | translate }}
       </button>
@@ -54,10 +54,10 @@
         type="button"
         class="sticker sticker--dashed"
         style="--tilt: 2deg"
-        (click)="game.cycleRoundCount()"
-        [attr.aria-label]="'CONTROLS.ROUNDS_ARIA' | translate: { n: game.totalRounds() }"
+        (click)="settings.cycleRoundCount()"
+        [attr.aria-label]="'CONTROLS.ROUNDS_ARIA' | translate: { n: settings.totalRounds() }"
       >
-        {{ 'CONTROLS.ROUNDS' | translate: { n: game.totalRounds() } }}
+        {{ 'CONTROLS.ROUNDS' | translate: { n: settings.totalRounds() } }}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 11a8 8 0 1 0-2.3 5.7"></path>
           <path d="M20 4v7h-7"></path>
@@ -65,8 +65,8 @@
       </button>
     </div>
     <p class="pool-line">
-      {{ 'CONTROLS.POOL' | translate: { n: game.poolSize() } }} ·
-      {{ 'CONTROLS.TIER_' + game.difficulty().toUpperCase() | translate }}
+      {{ 'CONTROLS.POOL' | translate: { n: settings.pool().length } }} ·
+      {{ 'CONTROLS.TIER_' + settings.difficulty().toUpperCase() | translate }}
     </p>
 
     <button type="button" class="sticker sticker--cta" (click)="game.beginPlaying()">
