@@ -15,6 +15,7 @@ Angular-based map guessing game. Built and deployed by the shared pipeline in th
 - `Dockerfile.dev`, `docker-compose.dev.yml` — local development with live reload
 - `.github/workflows/ci.yml` — PR checks; the gate before an automatic prod deploy
 - `.github/workflows/pipeline.yml` — calls the infrastructure repo's reusable pipeline
+- `.github/workflows/live-check.yml` — checks prod and its MapTiler key after each deploy and daily; reports only
 
 ## Deployment
 

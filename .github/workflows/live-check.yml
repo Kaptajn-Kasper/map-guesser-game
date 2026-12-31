@@ -1,0 +1,43 @@
+# Checks prod from the outside, after every deploy and once a day: the page, the
+# runtime config, and that MapTiler accepts the key and still has the layers we draw.
+# It reports problems (GitHub emails about failed runs) but does not roll back.
+name: live-check
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 13 * * *"
+
+permissions: {}
+
+jobs:
+  live-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: https://map-guesser.kaptajnkasper.net
+    steps:
+      - name: Page and script
+        run: |
+          curl -fsS --retry 5 --retry-delay 3 --retry-all-errors -o index.html "$SITE/"
+          grep -q '<app-root>' index.html
+          bundle=$(grep -o 'main-[A-Za-z0-9]*\.js' index.html | head -n1)
+          curl -fsS --retry 5 --retry-all-errors -o /dev/null "$SITE/$bundle"
+
+      - name: Map data
+        run: |
+          key=$(curl -fsS --retry 5 --retry-all-errors "$SITE/config.js" | sed -n 's/.*mapTilerKey: "\([^"]*\)".*/\1/p')
+          [ -n "$key" ] || { echo "::error::MAPTILER_KEY is not set on the server"; exit 1; }
+          echo "::add-mask::$key"
+          # MapTiler restricts the key by site, so ask as the site would
+          maptiler() { curl -fsS --compressed --retry 5 --retry-all-errors -H "Origin: $SITE" -H "Referer: $SITE/" "$@"; }
+          maptiler -o tiles.json "https://api.maptiler.com/tiles/v3/tiles.json?key=$key"
+          for layer in water waterway transportation; do
+            jq -e --arg id "$layer" 'any(.vector_layers[]; .id == $id)' tiles.json >/dev/null \
+              || { echo "::error::MapTiler has no '$layer' layer"; exit 1; }
+          done
+          # Copenhagen
+          tile=$(jq -r '.tiles[0]' tiles.json | sed 's/{z}/11/; s/{x}/1095/; s/{y}/641/')
+          maptiler -o tile.pbf "$tile"
+          grep -qa transportation tile.pbf

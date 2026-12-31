@@ -13,6 +13,12 @@ interface MapRequests {
   tiles: string[];
 }
 
+/** A vector tile with water in its left half and trunk roads across it. */
+const TILE = Buffer.from(
+  'GiAKBXdhdGVyEhIYAyIOCQAAGoAgAACAQP8fAA8ogCB4Ahp2Cg50cmFuc3BvcnRhdGlvbhJPEgIAABgCIkcJAIAECoBAAAn/P4AICoBAAAn/P4AICoBAAAn/P4AICoBAAAn/P4AICoBAAAn/P4AICoBAAAn/P4AICoBAAAn/P4AICoBAABoFY2xhc3MiBwoFdHJ1bmsogCB4Ag==',
+  'base64'
+);
+
 const test = base.extend<{ mapRequests: MapRequests }>({
   mapRequests: [
     async ({ page, baseURL }, use) => {
@@ -45,7 +51,7 @@ const test = base.extend<{ mapRequests: MapRequests }>({
           });
         }
         requests.tiles.push(url.pathname);
-        return route.fulfill({ headers, body: '' });
+        return route.fulfill({ headers, body: TILE });
       });
 
       await page.goto('/');
@@ -64,6 +70,29 @@ function tileAt(lat: number, lon: number, z: number): string {
   const x = Math.floor(((lon + 180) / 360) * 2 ** z);
   const y = Math.floor(((1 - Math.asinh(Math.tan(rad)) / Math.PI) / 2) * 2 ** z);
   return `/tile/${z}/${x}/${y}`;
+}
+
+/** How many pixels in the middle of the map, well inside its round frame, have (almost) this colour. */
+async function mapPixels(page: Page, [r, g, b]: number[]): Promise<number> {
+  const box = (await page.locator('canvas.maplibregl-canvas').boundingBox())!;
+  const clip = { x: box.x + box.width / 4, y: box.y + box.height / 4, width: box.width / 2, height: box.height / 2 };
+  const png = (await page.screenshot({ clip })).toString('base64');
+  return page.evaluate(
+    async ({ png, r, g, b }) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${png}`;
+      await image.decode();
+      const context = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
+      context.drawImage(image, 0, 0);
+      const { data } = context.getImageData(0, 0, image.width, image.height);
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (Math.hypot(data[i] - r, data[i + 1] - g, data[i + 2] - b) < 30) count++;
+      }
+      return count;
+    },
+    { png, r, g, b }
+  );
 }
 
 test('plays a full game and remembers the high score', async ({ page }) => {
@@ -143,6 +172,8 @@ test('shows a map of the city in question', async ({ page, mapRequests }) => {
   await button(page, 'Kom så!').click();
   await expect(page.locator('canvas.maplibregl-canvas')).toBeVisible();
   await expect.poll(() => mapRequests.tiles).toContain(tileAt(55.6761, 12.5683, 11)); // København
+  await expect.poll(() => mapPixels(page, [12, 84, 96]), 'water').toBeGreaterThan(1000);
+  await expect.poll(() => mapPixels(page, [67, 43, 84]), 'roads').toBeGreaterThan(100);
   for (const name of ['MapTiler', '© MapTiler', '© OpenStreetMap contributors']) {
     await expect(page.getByRole('link', { name, exact: true })).toBeVisible(); // Required credits
   }

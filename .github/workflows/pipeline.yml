@@ -17,3 +17,8 @@ jobs:
     uses: Kaptajn-Kasper/infrastructure/.github/workflows/app-pipeline.yml@main
     with:
       app: map-guesser-game
+
+  live-check:
+    needs: pipeline
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/live-check.yml
