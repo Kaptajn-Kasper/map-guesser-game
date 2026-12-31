@@ -34,7 +34,14 @@
         [class.porthole--correct]="game.gameState() === 'correct'"
         [class.porthole--wrong]="game.gameState() === 'wrong'"
       >
-        <app-map [city]="game.currentCity()" [style]="mapStyle" />
+        @for (map of maps(); track $index) {
+        <app-map
+          [class.map--hidden]="!map.visible"
+          [city]="map.city"
+          [style]="mapStyle"
+          (loaded)="loadedCity.set($event)"
+        />
+        }
       </div>
       @if (game.gameState() === 'correct') {
       <span class="tag tag--feedback tag--right" role="status">{{ 'GAME.CORRECT' | translate }}</span>

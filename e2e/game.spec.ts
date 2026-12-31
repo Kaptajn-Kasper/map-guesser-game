@@ -72,9 +72,12 @@ function tileAt(lat: number, lon: number, z: number): string {
   return `/tile/${z}/${x}/${y}`;
 }
 
+/** The map on screen. There can be another one out of sight, loading the next city. */
+const visibleMap = (page: Page) => page.locator('canvas.maplibregl-canvas').filter({ visible: true });
+
 /** How many pixels in the middle of the map, well inside its round frame, have (almost) this colour. */
 async function mapPixels(page: Page, [r, g, b]: number[]): Promise<number> {
-  const box = (await page.locator('canvas.maplibregl-canvas').boundingBox())!;
+  const box = (await visibleMap(page).boundingBox())!;
   const clip = { x: box.x + box.width / 4, y: box.y + box.height / 4, width: box.width / 2, height: box.height / 2 };
   const png = (await page.screenshot({ clip })).toString('base64');
   return page.evaluate(
@@ -170,7 +173,7 @@ test('remembers language, difficulty and round count', async ({ page }) => {
 
 test('shows a map of the city in question', async ({ page, mapRequests }) => {
   await button(page, 'Kom så!').click();
-  await expect(page.locator('canvas.maplibregl-canvas')).toBeVisible();
+  await expect(visibleMap(page)).toHaveCount(1);
   await expect.poll(() => mapRequests.tiles).toContain(tileAt(55.6761, 12.5683, 11)); // København
   await expect.poll(() => mapPixels(page, [12, 84, 96]), 'water').toBeGreaterThan(1000);
   await expect.poll(() => mapPixels(page, [67, 43, 84]), 'roads').toBeGreaterThan(100);
@@ -179,9 +182,13 @@ test('shows a map of the city in question', async ({ page, mapRequests }) => {
   }
   expect(new Set(mapRequests.keys)).toEqual(new Set(['e2e-key']));
 
+  // The next city is loaded in advance, but not shown
+  await expect.poll(() => mapRequests.tiles).toContain(tileAt(56.1629, 10.2039, 11)); // Aarhus
+  await expect(visibleMap(page)).toHaveCount(1);
   await button(page, 'København').click();
   await button(page, 'Næste by →').click();
-  await expect.poll(() => mapRequests.tiles).toContain(tileAt(56.1629, 10.2039, 11)); // Aarhus
+  await expect(visibleMap(page)).toHaveCount(1);
+  await expect.poll(() => mapPixels(page, [67, 43, 84]), 'roads').toBeGreaterThan(100);
 
   // Straight there: a flight zooms out on the way and gives away where the city is
   await page.waitForTimeout(1500);

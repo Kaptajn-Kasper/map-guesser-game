@@ -181,11 +181,16 @@
   // Keeps MapLibre's canvas clipped to the circle in Safari
   isolation: isolate;
   transform: translateZ(0);
+  position: relative;
 
   app-map {
-    display: block;
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+
+  // Not display: none, because the map needs a size to load
+  .map--hidden {
+    visibility: hidden;
   }
 }
 

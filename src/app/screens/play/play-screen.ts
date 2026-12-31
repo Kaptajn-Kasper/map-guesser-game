@@ -1,8 +1,9 @@
-import { Component, HostListener, computed, effect, inject } from '@angular/core';
+import { Component, HostListener, computed, effect, inject, signal } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import confetti from 'canvas-confetti';
 import { mapStyle } from '../../components/map/map-style';
 import { MapComponent } from '../../components/map/map.component';
+import { City } from '../../models/city.model';
 import { GameService } from '../../services/game.service';
 
 const BRAND_CONFETTI = ['#d0b1e3', '#abdee5', '#5b426c', '#0099e5', '#8bc6d4', '#9a66bf'];
@@ -17,6 +18,24 @@ export class PlayScreen {
   readonly game = inject(GameService);
   readonly mapStyle = mapStyle;
   readonly choiceTilts = [-1.5, 1, 1.2, -1];
+
+  /** The city whose map finished loading most recently. */
+  readonly loadedCity = signal<City | null>(null);
+
+  /**
+   * Two maps take turns: one shows the current city while the other loads the next one out of
+   * sight. It waits until the current map has loaded, so it doesn't slow that down.
+   */
+  maps = computed(() => {
+    const current = this.game.currentCity();
+    const next = this.game.nextCity();
+    const loaded = this.loadedCity();
+    const maps = [
+      { city: current, visible: true },
+      { city: loaded === current || loaded === next ? next : null, visible: false },
+    ];
+    return this.game.currentRound() % 2 ? maps : maps.reverse();
+  });
 
   /** Round-by-round strip: one slot per round. */
   progressSlots = computed(() => {

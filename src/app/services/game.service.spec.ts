@@ -89,6 +89,20 @@ describe('GameService', () => {
     expect(seen.size).toBe(14);
   });
 
+  it('knows the next city a round ahead, except in the last round', () => {
+    while (settings.roundCount() !== 5) settings.cycleRoundCount();
+    service.beginPlaying();
+    for (let round = 1; round <= 5; round++) {
+      const next = service.nextCity();
+      if (round === 5) expect(next).toBeNull();
+      else expect(next!.name).not.toBe(service.currentCity()!.name);
+      service.submitGuess(service.currentCity()!.name);
+      service.startNewRound();
+      if (next) expect(service.currentCity()).toBe(next);
+    }
+    expect(service.screenState()).toBe('finished');
+  });
+
   it('finds high scores saved by earlier versions, and only replaces them with better ones', () => {
     localStorage.setItem('map-guesser-high-score-easy-10', '1');
     service.beginPlaying();
