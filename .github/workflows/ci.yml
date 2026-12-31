@@ -44,11 +44,12 @@ jobs:
             grep -qi '^x-content-type-options: nosniff' <<<"$headers"
             grep -qi '^x-frame-options: sameorigin' <<<"$headers"
           done
+          curl -fsSI http://127.0.0.1:8080/maplibre-gl-worker.mjs | grep -qi '^content-type: text/javascript'
           # Only files with a hash in their name may be cached without asking
           cache() { curl -fsSI "http://127.0.0.1:8080$1" | tr -d '\r' | sed -n 's/^cache-control: //Ip'; }
           test "$(cache "/$bundle")" = 'public, max-age=31536000, immutable'
           test "$(cache /config.js)" = no-store
-          for path in / /favicon.ico /assets/i18n/da.json /assets/brand/logo-1-color-primary-variant-3.svg; do
+          for path in / /favicon.ico /maplibre-gl-worker.mjs /assets/i18n/da.json /assets/brand/logo-1-color-primary-variant-3.svg; do
             test "$(cache "$path")" = no-cache
           done
 
