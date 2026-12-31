@@ -107,6 +107,24 @@ test('plays a full game and remembers the high score', async ({ page }) => {
   await expect(button(page, 'Kom så!')).toBeVisible();
 });
 
+test('Enter goes to the next city, but not past the answer or a focused button', async ({ page }) => {
+  await button(page, 'Kom så!').click();
+  await button(page, 'København').focus();
+  await page.keyboard.down('Enter');
+  await page.keyboard.down('Enter'); // Still held: a repeated key press
+  await page.keyboard.up('Enter');
+  await expect(page.getByText('Det er København!')).toBeVisible();
+  await expect(page.getByText('Runde 1 af 10')).toBeVisible();
+
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Runde 2 af 10')).toBeVisible();
+
+  await button(page, 'Aarhus').click();
+  await button(page, 'Afslut spil').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('2/2')).toBeVisible();
+});
+
 test('remembers language, difficulty and round count', async ({ page }) => {
   await page.getByRole('button', { name: /^Sprog: dansk/ }).click();
   await button(page, 'Hard').click();

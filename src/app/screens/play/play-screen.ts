@@ -46,6 +46,9 @@ export class PlayScreen {
 
   @HostListener('document:keydown.enter', ['$event'])
   onEnter(event: Event): void {
+    // A focused button or link handles Enter itself, and a held key must not skip the answer.
+    const onControl = event.target instanceof Element && event.target.closest('button, a');
+    if (onControl || (event as KeyboardEvent).repeat) return;
     if (this.game.gameState() !== 'playing') {
       event.preventDefault();
       this.game.startNewRound();
