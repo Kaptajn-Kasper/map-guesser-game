@@ -1,0 +1,25 @@
+# Temporary: proves the deploy server refuses workflows other than app-pipeline.yml.
+# Both server jobs must stay queued. Delete this branch afterwards.
+name: runner-refusal-test
+on:
+  push:
+    branches: [runner-refusal-test]
+permissions: {}
+jobs:
+  control-github-hosted:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "GitHub is running jobs"
+  server-by-label:
+    runs-on: [self-hosted, deploy]
+    timeout-minutes: 1
+    steps:
+      - run: echo "NOT REFUSED - the server accepted this workflow"
+  server-by-group:
+    runs-on:
+      group: vm-deploy
+      labels: deploy
+    timeout-minutes: 1
+    steps:
+      - run: echo "NOT REFUSED - the server accepted this workflow"
