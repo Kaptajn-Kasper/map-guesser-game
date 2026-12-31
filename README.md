@@ -66,6 +66,7 @@ beat your high score.
 - One custom style for all difficulties: roads and water
 - No labels, POIs, buildings, or landuse
 - Locked interaction (no pan, zoom, rotate)
+- The credit and logo below the map are required by MapTiler and OpenStreetMap
 
 ---
 

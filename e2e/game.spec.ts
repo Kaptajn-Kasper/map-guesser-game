@@ -120,6 +120,9 @@ test('shows a map of the city in question', async ({ page, mapRequests }) => {
   await button(page, 'Kom så!').click();
   await expect(page.locator('canvas.maplibregl-canvas')).toBeVisible();
   await expect.poll(() => mapRequests.tiles).toContain(tileAt(55.6761, 12.5683, 11)); // København
+  for (const name of ['MapTiler', '© MapTiler', '© OpenStreetMap contributors']) {
+    await expect(page.getByRole('link', { name, exact: true })).toBeVisible(); // Required credits
+  }
   expect(new Set(mapRequests.keys)).toEqual(new Set(['e2e-key']));
 
   await button(page, 'København').click();
