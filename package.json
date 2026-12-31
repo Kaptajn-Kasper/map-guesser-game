@@ -11,10 +11,10 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/common": "^21.0.0",
-    "@angular/compiler": "^21.0.0",
-    "@angular/core": "^21.0.0",
-    "@angular/platform-browser": "^21.0.0",
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
     "@ngx-translate/core": "^17.0.0",
     "@ngx-translate/http-loader": "^17.0.0",
     "canvas-confetti": "^1.9.4",
@@ -24,13 +24,13 @@
     "zone.js": "^0.16.0"
   },
   "devDependencies": {
-    "@angular/build": "^21.0.0",
-    "@angular/cli": "^21.0.0",
-    "@angular/compiler-cli": "^21.0.0",
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.4",
     "@playwright/test": "1.63.0",
     "@types/canvas-confetti": "^1.9.0",
     "jsdom": "^27.1.0",
-    "typescript": "~5.9.0",
-    "vitest": "^4.0.8"
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   }
 }
