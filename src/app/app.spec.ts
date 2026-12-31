@@ -24,12 +24,4 @@ describe('App', () => {
     expect(compiled.querySelectorAll('.sticker-row .sticker').length).toBe(4);
     expect(compiled.querySelector('.sticker--on')?.getAttribute('aria-pressed')).toBe('true');
   });
-
-  it('should toggle the language', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    const before = app.language();
-    app.toggleLanguage();
-    expect(app.language()).not.toBe(before);
-  });
 });

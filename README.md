@@ -46,16 +46,18 @@ beat your high score.
 
     src/
     ├── app/
-    │   ├── app.ts, app.html, app.scss   all screens
+    │   ├── app.ts                       picks the screen to show
+    │   ├── screens/                     start, play and results
     │   ├── app-config.ts                runtime config (MapTiler key)
     │   ├── components/map/              MapLibre wrapper
     │   ├── models/city.model.ts
-    │   └── services/game.service.ts     game rules and state
+    │   └── services/                    game rules and state, language
     ├── assets/
     │   ├── data/cities.dk.json
     │   ├── i18n/                        Danish and English texts
     │   └── styles/easy.json             map style
-    └── styles.scss
+    ├── styles/cut-out.scss              styles shared by the screens
+    └── styles.scss                      palette and page basics
     e2e/                                 end-to-end tests
 
 ---
