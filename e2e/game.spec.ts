@@ -93,6 +93,7 @@ test('plays a full game and remembers the high score', async ({ page }) => {
   await expect(page.getByText('Ny rekord!')).toBeVisible();
   await expect(page.getByText('4/5')).toBeVisible();
   await expect(page.getByText('80%')).toBeVisible();
+  await expect(page.getByText('Næsten en lokal.')).toBeVisible();
   await expect(page.getByText('Esbjerg')).toBeVisible();
 
   // A worse second game, ended early, leaves the high score alone
@@ -101,6 +102,7 @@ test('plays a full game and remembers the high score', async ({ page }) => {
   await button(page, 'Afslut spil').click();
   await expect(page.getByText('1/1')).toBeVisible();
   await expect(page.getByText('Rekord: 4')).toBeVisible();
+  await expect(page.getByText('Tid til en roadtrip.')).toBeVisible(); // 1 of 5, not "flawless"
   await button(page, 'Hovedmenu').click();
   await expect(button(page, 'Kom så!')).toBeVisible();
 });
@@ -113,6 +115,9 @@ test('remembers language, difficulty and round count', async ({ page }) => {
 
   await expect(button(page, "Let's go!")).toBeVisible();
   await expect(button(page, 'Hard')).toHaveAttribute('aria-pressed', 'true');
+  // Hard has only 14 cities, so 15 rounds become 14
+  await expect(page.getByRole('button', { name: /^14 rounds/ })).toBeVisible();
+  await button(page, 'Easy').click();
   await expect(page.getByRole('button', { name: /^15 rounds/ })).toBeVisible();
 });
 
@@ -128,4 +133,8 @@ test('shows a map of the city in question', async ({ page, mapRequests }) => {
   await button(page, 'København').click();
   await button(page, 'Næste by →').click();
   await expect.poll(() => mapRequests.tiles).toContain(tileAt(56.1629, 10.2039, 11)); // Aarhus
+
+  // Straight there: a flight zooms out on the way and gives away where the city is
+  await page.waitForTimeout(1500);
+  expect(mapRequests.tiles.filter((t) => t.startsWith('/tile/') && !t.startsWith('/tile/11/'))).toEqual([]);
 });

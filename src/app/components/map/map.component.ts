@@ -78,11 +78,10 @@ export class MapComponent implements OnInit, OnDestroy {
   private updateMapLocation(city: City): void {
     if (!this.map) return;
 
-    this.map.flyTo({
+    // No animation: flying there would show the direction and distance
+    this.map.jumpTo({
       center: [city.lon, city.lat],
       zoom: this.zoom(),
-      duration: 1000,
-      essential: true,
     });
   }
 }
