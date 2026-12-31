@@ -4,19 +4,21 @@ A minimalist city guessing game built with **Angular** and **MapLibre
 GL**.
 
 Identify Danish cities using an abstract, label-free map showing only
-roads and water. Adjust the population threshold to control difficulty
-and aim for the longest streak.
+roads and water. Pick a difficulty, play a fixed number of rounds and try to
+beat your high score.
 
 ---
 
 ## 🎯 Gameplay
 
-1.  Set a **minimum population** using the slider
-2.  A random Danish city above the threshold is selected
+1.  Pick a difficulty and the number of rounds (5, 10 or 15)
+2.  A random Danish city from that difficulty's pool is selected
 3.  A **highly minimal vector map** is shown (no labels, no landmarks)
-4.  Type the city name and submit your guess
+4.  Pick the right city from four options
 5.  Correct guess → streak increases\
     Wrong guess → streak resets and the correct answer is revealed
+6.  The results screen shows your score, best streak and missed cities.
+    High scores are kept per difficulty and number of rounds
 
 ---
 
@@ -44,31 +46,24 @@ and aim for the longest streak.
 
     src/
     ├── app/
-    │   ├── components/
-    │   │   ├── map/
-    │   │   ├── controls/
-    │   │   └── game/
-    │   ├── models/
-    │   │   └── city.model.ts
-    │   ├── services/
-    │   │   └── game.service.ts
-    │   └── app.component.*
+    │   ├── app.ts, app.html, app.scss   all screens
+    │   ├── app-config.ts                runtime config (MapTiler key)
+    │   ├── components/map/              MapLibre wrapper
+    │   ├── models/city.model.ts
+    │   └── services/game.service.ts     game rules and state
     ├── assets/
-    │   ├── data/
-    │   │   └── cities.dk.json
-    │   └── styles/
-    │       ├── easy.json
-    │       ├── medium.json
-    │       ├── hard.json
-    │       └── extreme.json
-    └── styles.css
+    │   ├── data/cities.dk.json
+    │   ├── i18n/                        Danish and English texts
+    │   └── styles/                      map styles (only easy.json is in use)
+    └── styles.scss
+    e2e/                                 end-to-end tests
 
 ---
 
 ## 🗺 Map Rendering
 
 - Vector tiles via MapLibre GL
-- Custom style files control difficulty
+- One custom style for all difficulties: roads and water
 - No labels, POIs, buildings, or landuse
 - Locked interaction (no pan, zoom, rotate)
 
@@ -106,7 +101,7 @@ See [ENVIRONMENT_SETUP.md](ENVIRONMENT_SETUP.md).
 ### Run locally
 
 ```bash
-ng serve
+npm start
 ```
 
 Open:
@@ -115,12 +110,23 @@ Open:
 
 ---
 
+### Run the tests
+
+```bash
+npm test                          # unit tests
+npx playwright install chromium   # once
+npm run e2e                       # end-to-end tests
+```
+
+---
+
 ## 🎮 Difficulty Modes
 
-- Easy -- all roads + water
-- Medium -- major roads + water
-- Hard -- primary roads only
-- Extreme -- water only
+Difficulty decides which cities are in the pool, by population:
+
+- Easy -- 40,000 and up
+- Medium -- 20,000 to 40,000
+- Hard -- below 20,000
 
 ---
 
