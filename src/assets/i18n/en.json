@@ -26,6 +26,8 @@
     "ROUND": "Round {{i}} of {{n}}",
     "STREAK_ARIA": "Streak: {{n}}",
     "MAP_ARIA": "A mystery map showing only roads and water",
+    "MAP_ERROR": "The map couldn't be loaded.",
+    "MAP_RETRY": "Try again",
     "QUESTION": "Which city is this?",
     "CORRECT": "Spot on!",
     "WRONG": "Whoops!",

@@ -33,8 +33,6 @@
         class="porthole porthole--play"
         [class.porthole--correct]="game.gameState() === 'correct'"
         [class.porthole--wrong]="game.gameState() === 'wrong'"
-        role="img"
-        [attr.aria-label]="'GAME.MAP_ARIA' | translate"
       >
         <app-map [city]="game.currentCity()" [style]="game.style()" />
       </div>
