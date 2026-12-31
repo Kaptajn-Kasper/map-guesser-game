@@ -43,3 +43,6 @@ Thums.db
 
 # Local runtime config with API keys (see ENVIRONMENT_SETUP.md)
 /public/config.js
+
+# Playwright
+/test-results

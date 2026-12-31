@@ -1,5 +1,4 @@
 import { Component, HostListener, computed, effect, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import confetti from 'canvas-confetti';
 import { GameService } from './services/game.service';
@@ -13,7 +12,7 @@ const BRAND_CONFETTI = ['#d0b1e3', '#abdee5', '#5b426c', '#0099e5', '#8bc6d4', '
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, TranslateModule, MapComponent],
+  imports: [TranslateModule, MapComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

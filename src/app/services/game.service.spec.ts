@@ -50,7 +50,7 @@ describe('GameService', () => {
     expect(service.playedCount()).toBe(2);
     expect(service.accuracy()).toBe(50);
     expect(service.missedCities()).toEqual([second]);
-    expect(service.isNewHighScore()).toBeTrue();
+    expect(service.isNewHighScore()).toBe(true);
     expect(service.highScore()).toBe(1);
   });
 

@@ -17,13 +17,13 @@ jobs:
 
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - run: npm ci
 
       - name: Unit tests
-        run: npm test -- --watch=false --browsers=ChromeHeadless
+        run: npm test -- --watch=false
 
       - name: Build image
         run: docker build -t app:ci .
@@ -39,6 +39,14 @@ jobs:
           curl -fsS http://127.0.0.1:8080/config.js | grep -q 'ci-key'
           bundle=$(grep -o 'main-[A-Za-z0-9]*\.js' index.html | head -n1)
           curl -fsS -o /dev/null "http://127.0.0.1:8080/$bundle"
+
+      # Plays the game in a browser against the image that will be deployed.
+      - name: End-to-end tests
+        run: |
+          npx playwright install --with-deps chromium
+          npm run e2e
+        env:
+          BASE_URL: http://127.0.0.1:8080
 
       - name: Container logs
         if: failure()
