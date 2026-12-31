@@ -1,0 +1,157 @@
+@use "../../../styles/colors" as *;
+
+:host {
+  display: block;
+}
+
+.tag--streak {
+  margin-left: auto;
+}
+
+.tag--feedback {
+  position: absolute;
+  top: 4px;
+  right: -6px;
+  height: auto;
+  padding: 10px 14px;
+  font-size: 18px;
+  box-shadow: 4px 4px 0 $ink;
+  animation: pop 0.45s ease-out both;
+}
+
+.tag--right {
+  background: $deep-teal;
+  color: #ffffff;
+}
+
+.tag--miss {
+  background: var(--brand-error-bg);
+  color: var(--brand-error-text);
+}
+
+.porthole--wrong {
+  box-shadow: 8px 8px 0 var(--brand-error-border);
+  animation: shake 0.45s ease-in-out;
+}
+
+// Below the map, because the round porthole would clip it in a corner
+.map-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 8px;
+  margin: 0;
+  font-size: 12px;
+
+  a {
+    color: $ink;
+  }
+
+  img {
+    display: block;
+  }
+}
+
+.play-screen {
+  background: var(--brand-secondary-light-blue);
+}
+
+.play-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: max(20px, env(safe-area-inset-top));
+}
+
+.play-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.progress {
+  display: flex;
+  gap: 4px;
+}
+
+.progress-slot {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  border: 2px solid $ink;
+  background: #ffffff;
+  transition: background 0.2s ease;
+}
+
+.progress-slot--current {
+  background: var(--brand-primary-light);
+}
+
+.progress-slot--correct {
+  background: $deep-teal;
+}
+
+.progress-slot--wrong {
+  background: var(--brand-error-border);
+}
+
+.prompt {
+  margin: 0;
+  min-height: 30px;
+  font-size: 24px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.choice {
+  --shadow: 4px;
+  min-height: 64px;
+  height: auto;
+  padding: 6px 8px;
+  border-width: 3px;
+  border-radius: 16px;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.choice--long {
+  font-size: 15px;
+}
+
+.choice--correct {
+  background: $deep-teal;
+  color: #ffffff;
+}
+
+.choice--wrong {
+  background: var(--brand-error-bg);
+  color: var(--brand-error-text);
+}
+
+.choice--faded {
+  box-shadow: none;
+  opacity: 0.45;
+}
+
+@media (hover: hover) {
+  .choice--idle:hover {
+    background: var(--brand-bg-subtle);
+  }
+}
+
+@media (max-height: 700px) {
+  .play-column {
+    gap: 12px;
+  }
+}

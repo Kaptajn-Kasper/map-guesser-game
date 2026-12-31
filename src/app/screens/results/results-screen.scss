@@ -1,0 +1,135 @@
+@use "../../../styles/colors" as *;
+
+:host {
+  display: block;
+}
+
+.result-screen {
+  background: var(--brand-primary-light);
+}
+
+.result-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  padding-top: max(56px, calc(env(safe-area-inset-top) + 24px));
+
+  > .tag {
+    align-self: flex-start;
+  }
+}
+
+.score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  animation: rise 0.4s ease-out both;
+}
+
+.score-big {
+  font-size: 160px;
+  line-height: 0.8;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+.score-of {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--brand-primary-deep);
+}
+
+.verdict {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stat {
+  --tilt: 0deg;
+  background: #ffffff;
+  border: 3px solid $ink;
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 4px 4px 0 $ink;
+  transform: rotate(var(--tilt));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--brand-secondary-slate);
+}
+
+.stat-value {
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.result-bar {
+  display: flex;
+  gap: 5px;
+}
+
+.result-slot {
+  flex: 1;
+  height: 28px;
+  border-radius: 8px;
+  border: 2px solid $ink;
+  background: var(--brand-error-bg);
+}
+
+.result-slot--correct {
+  background: $deep-teal;
+}
+
+.missed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.missed-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--brand-secondary-slate);
+}
+
+.missed-city {
+  height: 30px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+  border: 2px solid $ink;
+  background: var(--brand-error-bg);
+  color: var(--brand-error-text);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.result-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-height: 700px) {
+  .score-big {
+    font-size: 112px;
+  }
+}

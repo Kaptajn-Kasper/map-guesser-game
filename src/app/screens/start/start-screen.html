@@ -1,0 +1,76 @@
+<main class="screen start-screen">
+  <div class="start-top">
+    <div class="column">
+      <div class="top-row">
+        <img src="assets/brand/logo-1-color-primary-variant-3.svg" alt="Kaptajn logo" class="logo" />
+        <button
+          type="button"
+          class="sticker sticker--small"
+          (click)="language.toggle()"
+          [attr.aria-label]="'LANGUAGE.SWITCH_LABEL' | translate"
+        >
+          {{ language.current() === 'da' ? 'DA' : 'EN' }}
+        </button>
+      </div>
+
+      <div class="porthole-wrap porthole-wrap--start">
+        <div class="porthole porthole--start" aria-hidden="true">
+          <svg viewBox="60 120 280 280" class="porthole-art">
+            <rect x="0" y="0" width="400" height="400" fill="#f3ecf7"></rect>
+            <path d="M0 0 H400 V70 C330 90 300 60 250 95 C210 120 230 160 190 175 C150 190 120 150 80 170 C50 185 30 160 0 175 Z" fill="#0c5460"></path>
+            <path d="M190 175 C200 210 185 240 200 280 C210 310 240 330 235 400 L215 400 C218 335 190 315 182 282 C170 240 182 210 176 178 Z" fill="#0c5460"></path>
+            <circle cx="305" cy="305" r="24" fill="#0c5460"></circle>
+            <g stroke="#432b54" fill="none" stroke-linecap="round">
+              <path d="M0 260 C80 250 140 230 400 215" stroke-width="5"></path>
+              <path d="M120 400 C130 320 110 250 140 190" stroke-width="4"></path>
+              <path d="M260 400 L270 250 C275 200 320 160 400 150" stroke-width="4"></path>
+              <path d="M40 300 L160 290 M50 330 L170 325 M60 360 L175 355 M70 220 L80 390 M100 210 L105 395 M150 200 L160 395 M230 240 L380 232 M240 275 L390 268 M250 345 L380 338 M330 200 L338 400 M362 190 L366 400 M210 130 L250 210" stroke-width="1.6"></path>
+            </g>
+          </svg>
+        </div>
+        <span class="tag tag--where">{{ 'START.WHERE' | translate }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="column start-bottom">
+    <h1 class="title">{{ 'APP.TITLE_LINE1' | translate }}<br />{{ 'APP.TITLE_LINE2' | translate }}</h1>
+    <p class="tagline">{{ 'START.TAGLINE' | translate }}</p>
+
+    <div class="sticker-row" role="group" [attr.aria-label]="'CONTROLS.DIFFICULTY' | translate">
+      @for (d of difficulties; track d) {
+      <button
+        type="button"
+        class="sticker"
+        [class.sticker--on]="game.difficulty() === d"
+        [attr.aria-pressed]="game.difficulty() === d"
+        [style.--tilt]="difficultyTilts[d] + 'deg'"
+        (click)="game.setDifficulty(d)"
+      >
+        {{ 'CONTROLS.DIFFICULTY_' + d.toUpperCase() | translate }}
+      </button>
+      }
+      <button
+        type="button"
+        class="sticker sticker--dashed"
+        style="--tilt: 2deg"
+        (click)="game.cycleRoundCount()"
+        [attr.aria-label]="'CONTROLS.ROUNDS_ARIA' | translate: { n: game.roundCount() }"
+      >
+        {{ 'CONTROLS.ROUNDS' | translate: { n: game.roundCount() } }}
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 11a8 8 0 1 0-2.3 5.7"></path>
+          <path d="M20 4v7h-7"></path>
+        </svg>
+      </button>
+    </div>
+    <p class="pool-line">
+      {{ 'CONTROLS.POOL' | translate: { n: game.poolSize() } }} ·
+      {{ 'CONTROLS.TIER_' + game.difficulty().toUpperCase() | translate }}
+    </p>
+
+    <button type="button" class="sticker sticker--cta" (click)="game.beginPlaying()">
+      {{ 'START.GO' | translate }}
+    </button>
+  </div>
+</main>

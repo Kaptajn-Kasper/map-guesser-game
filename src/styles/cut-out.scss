@@ -1,0 +1,233 @@
+// "Cut-out" design: chunky stickers with hard offset shadows, bold colour blocks.
+// Global styles shared by the screens. Palette tokens live in src/styles.scss.
+
+@use "colors" as *;
+
+.screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+
+.column {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left));
+  padding-right: max(20px, env(safe-area-inset-right));
+}
+
+// ── Stickers (buttons) and tags ─────────────────────────────
+
+.sticker {
+  --tilt: 0deg;
+  --shadow: 3px;
+  height: 48px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 2px solid $ink;
+  background: #ffffff;
+  color: $ink;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transform: rotate(var(--tilt));
+  box-shadow: var(--shadow) var(--shadow) 0 $ink;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 3px solid var(--brand-accent-blue);
+    outline-offset: 3px;
+  }
+
+  &:not(:disabled):active {
+    transform: rotate(var(--tilt)) translate(var(--shadow), var(--shadow));
+    box-shadow: 0 0 0 $ink;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.sticker--on {
+  background: $ink;
+  color: #ffffff;
+  box-shadow: 3px 3px 0 $deep-teal;
+}
+
+.sticker--small {
+  height: 44px;
+  min-width: 56px;
+  padding: 0 14px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.sticker--icon {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.sticker--dashed {
+  border-style: dashed;
+  box-shadow: none;
+
+  &:not(:disabled):active {
+    transform: rotate(var(--tilt)) scale(0.97);
+  }
+}
+
+.sticker--cta {
+  --shadow: 6px;
+  width: 100%;
+  height: 62px;
+  border-width: 3px;
+  border-radius: 18px;
+  background: var(--brand-secondary-soft-teal);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.sticker--secondary {
+  --shadow: 4px;
+  width: 100%;
+  height: 52px;
+  border-width: 3px;
+  border-radius: 16px;
+}
+
+.sticker--next {
+  --shadow: 5px;
+  width: 100%;
+  height: 56px;
+  border-width: 3px;
+  border-radius: 16px;
+  background: $ink;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 900;
+  box-shadow: 5px 5px 0 $deep-teal;
+  animation: rise 0.3s ease-out both;
+
+  &:not(:disabled):active {
+    box-shadow: 0 0 0 $deep-teal;
+  }
+}
+
+.tag {
+  --tilt: 0deg;
+  height: 44px;
+  padding: 0 14px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  border: 2px solid $ink;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+  font-size: 16px;
+  white-space: nowrap;
+  transform: rotate(var(--tilt));
+  box-shadow: 3px 3px 0 $ink;
+}
+
+.tag--lilac {
+  background: var(--brand-primary-light);
+}
+
+.tag--teal {
+  background: var(--brand-secondary-soft-teal);
+}
+
+.tag--white {
+  background: #ffffff;
+}
+
+.tag--wobble {
+  animation: wobble 2.4s ease-in-out infinite;
+}
+
+// ── Porthole map ────────────────────────────────────────────
+
+.porthole-wrap {
+  position: relative;
+  align-self: center;
+  display: flex;
+  justify-content: center;
+}
+
+.porthole {
+  width: min(320px, 78vw);
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 8px solid $ink;
+  background: #f3ecf7;
+  overflow: hidden;
+  box-shadow: 8px 8px 0 $deep-teal;
+  // Keeps MapLibre's canvas clipped to the circle in Safari
+  isolation: isolate;
+  transform: translateZ(0);
+
+  app-map {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// ── Small phones ────────────────────────────────────────────
+
+@media (max-height: 700px) {
+  .porthole {
+    width: min(260px, 70vw);
+  }
+}
+
+// ── Motion ──────────────────────────────────────────────────
+
+@keyframes pop {
+  0% { transform: scale(0) rotate(9deg); }
+  60% { transform: scale(1.18) rotate(9deg); }
+  100% { transform: scale(1) rotate(9deg); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(9px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(4px); }
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,65 @@
+import { Component, HostListener, computed, effect, inject } from '@angular/core';
+import { TranslateModule } from '@ngx-translate/core';
+import confetti from 'canvas-confetti';
+import { MapComponent } from '../../components/map/map.component';
+import { GameService } from '../../services/game.service';
+
+const BRAND_CONFETTI = ['#d0b1e3', '#abdee5', '#5b426c', '#0099e5', '#8bc6d4', '#9a66bf'];
+
+@Component({
+  selector: 'app-play-screen',
+  imports: [TranslateModule, MapComponent],
+  templateUrl: './play-screen.html',
+  styleUrl: './play-screen.scss',
+})
+export class PlayScreen {
+  readonly game = inject(GameService);
+  readonly choiceTilts = [-1.5, 1, 1.2, -1];
+
+  /** Round-by-round strip: one slot per round. */
+  progressSlots = computed(() => {
+    const results = this.game.results();
+    const total = this.game.totalRounds();
+    const playing = this.game.gameState() === 'playing';
+    return Array.from({ length: total }, (_, i) => {
+      const r = results[i];
+      if (r) return r.correct ? 'correct' : 'wrong';
+      return playing && i === results.length ? 'current' : 'todo';
+    });
+  });
+
+  constructor() {
+    effect(() => {
+      if (this.game.gameState() === 'correct') this.fireConfetti();
+    });
+  }
+
+  choiceState(option: string): 'idle' | 'correct' | 'wrong' | 'faded' {
+    const state = this.game.gameState();
+    if (state === 'playing') return 'idle';
+    if (option === this.game.currentCity()?.name) return 'correct';
+    if (option === this.game.lastGuess()) return 'wrong';
+    return 'faded';
+  }
+
+  @HostListener('document:keydown.enter', ['$event'])
+  onEnter(event: Event): void {
+    if (this.game.gameState() !== 'playing') {
+      event.preventDefault();
+      this.game.startNewRound();
+    }
+  }
+
+  private fireConfetti(): void {
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+    confetti({
+      particleCount: 90,
+      spread: 70,
+      startVelocity: 35,
+      origin: { y: 0.35 },
+      colors: BRAND_CONFETTI,
+      disableForReducedMotion: true,
+    });
+  }
+}
