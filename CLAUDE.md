@@ -5,6 +5,7 @@ Angular-based map guessing game. Built and deployed by the shared pipeline in th
 
 ## Repository structure
 
+- `docs/architecture.md` — how the app is built and hosted, for outsiders; update it when a change makes it wrong
 - `src/` — Angular application source
 - `src/app/app-config.ts` — runtime config, read from `window.__APP_CONFIG__` (loaded via `/config.js`)
 - `public/config.example.js` — template for local `public/config.js` (gitignored)

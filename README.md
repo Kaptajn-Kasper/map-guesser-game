@@ -61,6 +61,9 @@ beat your high score.
     └── styles.scss                      palette and page basics
     e2e/                                 end-to-end tests
 
+See [docs/architecture.md](docs/architecture.md) for how the parts fit together
+and how the game is hosted.
+
 ---
 
 ## 🗺 Map Rendering
