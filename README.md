@@ -54,7 +54,7 @@ beat your high score.
     ├── assets/
     │   ├── data/cities.dk.json
     │   ├── i18n/                        Danish and English texts
-    │   └── styles/                      map styles (only easy.json is in use)
+    │   └── styles/easy.json             map style
     └── styles.scss
     e2e/                                 end-to-end tests
 
