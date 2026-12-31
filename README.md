@@ -50,8 +50,9 @@ beat your high score.
     │   ├── screens/                     start, play and results
     │   ├── app-config.ts                runtime config (MapTiler key)
     │   ├── components/map/              MapLibre wrapper
+    │   ├── data/cities.ts               cities per difficulty
     │   ├── models/city.model.ts
-    │   └── services/                    game rules and state, language
+    │   └── services/                    game rules, settings, high scores, language
     ├── assets/
     │   ├── data/cities.dk.json
     │   ├── i18n/                        Danish and English texts

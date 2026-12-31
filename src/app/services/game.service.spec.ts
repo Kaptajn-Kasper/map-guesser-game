@@ -1,22 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import { GameService } from './game.service';
+import { RANDOM } from './random';
+import { SettingsService } from './settings.service';
 
 describe('GameService', () => {
   let service: GameService;
+  let settings: SettingsService;
 
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({});
     service = TestBed.inject(GameService);
-  });
-
-  it('cycles through 5, 10 and 15 rounds', () => {
-    const seen = new Set<number>();
-    for (let i = 0; i < 3; i++) {
-      service.cycleRoundCount();
-      seen.add(service.roundCount());
-    }
-    expect([...seen].sort((a, b) => a - b)).toEqual([5, 10, 15]);
+    settings = TestBed.inject(SettingsService);
   });
 
   it('offers four distinct choices including the right city', () => {
@@ -28,7 +23,7 @@ describe('GameService', () => {
   });
 
   it('tracks score, streak and missed cities', () => {
-    service.setDifficulty('easy');
+    settings.setDifficulty('easy');
     service.beginPlaying();
 
     const first = service.currentCity()!.name;
@@ -63,8 +58,8 @@ describe('GameService', () => {
   });
 
   it('finishes after the chosen number of rounds', () => {
-    service.setDifficulty('hard');
-    while (service.roundCount() !== 5) service.cycleRoundCount();
+    settings.setDifficulty('hard');
+    while (settings.roundCount() !== 5) settings.cycleRoundCount();
     service.beginPlaying();
     for (let i = 0; i < 5; i++) {
       service.submitGuess(service.currentCity()!.name);
@@ -78,5 +73,47 @@ describe('GameService', () => {
     service.beginPlaying();
     service.endGame();
     expect(service.screenState()).toBe('start');
+  });
+
+  it('never repeats a city, and plays all of them if there are fewer than the rounds chosen', () => {
+    settings.setDifficulty('hard');
+    while (settings.roundCount() !== 15) settings.cycleRoundCount();
+    service.beginPlaying();
+    const seen = new Set<string>();
+    while (service.screenState() === 'playing') {
+      seen.add(service.currentCity()!.name);
+      service.submitGuess(service.currentCity()!.name);
+      service.startNewRound();
+    }
+    expect(service.playedCount()).toBe(14);
+    expect(seen.size).toBe(14);
+  });
+
+  it('finds high scores saved by earlier versions, and only replaces them with better ones', () => {
+    localStorage.setItem('map-guesser-high-score-easy-10', '1');
+    service.beginPlaying();
+    expect(service.highScore()).toBe(1);
+
+    service.submitGuess(service.currentCity()!.name);
+    service.endGame();
+    expect(service.isNewHighScore()).toBe(false);
+
+    service.beginPlaying();
+    service.submitGuess(service.currentCity()!.name);
+    service.startNewRound();
+    service.submitGuess(service.currentCity()!.name);
+    service.endGame();
+    expect(service.isNewHighScore()).toBe(true);
+    expect(localStorage.getItem('map-guesser-high-score-easy-10')).toBe('2');
+  });
+});
+
+describe('GameService with a fixed draw', () => {
+  it('draws cities with the injected random source', () => {
+    localStorage.clear();
+    TestBed.configureTestingModule({ providers: [{ provide: RANDOM, useValue: () => 0 }] });
+    const service = TestBed.inject(GameService);
+    service.beginPlaying();
+    expect(service.currentCity()!.name).toBe('København');
   });
 });

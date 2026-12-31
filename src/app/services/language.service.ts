@@ -1,5 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
+import { StorageService } from './storage.service';
 
 const LANGUAGE_KEY = 'map-guesser-language';
 
@@ -8,6 +9,7 @@ export type Language = 'da' | 'en';
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   private readonly translate = inject(TranslateService);
+  private readonly storage = inject(StorageService);
 
   readonly current = signal<Language>(this.load());
 
@@ -20,11 +22,7 @@ export class LanguageService {
     const next = this.current() === 'da' ? 'en' : 'da';
     this.current.set(next);
     this.apply(next);
-    try {
-      localStorage.setItem(LANGUAGE_KEY, next);
-    } catch {
-      /* storage unavailable */
-    }
+    this.storage.write(LANGUAGE_KEY, next);
   }
 
   private apply(language: Language): void {
@@ -33,10 +31,6 @@ export class LanguageService {
   }
 
   private load(): Language {
-    try {
-      return localStorage.getItem(LANGUAGE_KEY) === 'en' ? 'en' : 'da';
-    } catch {
-      return 'da';
-    }
+    return this.storage.read(LANGUAGE_KEY) === 'en' ? 'en' : 'da';
   }
 }
