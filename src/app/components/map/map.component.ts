@@ -9,8 +9,11 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
-import { Map as MapLibreMap, StyleSpecification } from 'maplibre-gl';
+import { Map as MapLibreMap, StyleSpecification, setWorkerUrl } from 'maplibre-gl';
 import { City } from '../../models/city.model';
+
+// MapLibre reads map data in a separate script, which angular.json copies next to the app
+setWorkerUrl(new URL('maplibre-gl-worker.mjs', document.baseURI).href);
 
 /** A fixed map of one city, with a message and a retry button if it can't be loaded. */
 @Component({
