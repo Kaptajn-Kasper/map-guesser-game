@@ -1,4 +1,4 @@
-import { expect, Page, test as base } from '@playwright/test';
+import { expect, Page, Route, test as base } from '@playwright/test';
 
 /**
  * Plays the game the way a user does: only visible text and roles, no knowledge
@@ -137,4 +137,16 @@ test('shows a map of the city in question', async ({ page, mapRequests }) => {
   // Straight there: a flight zooms out on the way and gives away where the city is
   await page.waitForTimeout(1500);
   expect(mapRequests.tiles.filter((t) => t.startsWith('/tile/') && !t.startsWith('/tile/11/'))).toEqual([]);
+});
+
+test('offers a retry when the map cannot be loaded', async ({ page, mapRequests }) => {
+  const offline = (route: Route) => route.abort();
+  await page.route('https://api.maptiler.com/**', offline);
+  await button(page, 'Kom så!').click();
+  await expect(page.getByText('Kortet kunne ikke indlæses.')).toBeVisible();
+
+  await page.unroute('https://api.maptiler.com/**', offline);
+  await button(page, 'Prøv igen').click();
+  await expect(page.getByText('Kortet kunne ikke indlæses.')).toBeHidden();
+  await expect.poll(() => mapRequests.tiles).toContain(tileAt(55.6761, 12.5683, 11)); // København
 });

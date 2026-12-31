@@ -1,0 +1,7 @@
+<div #container class="map-container" role="img" [attr.aria-label]="'GAME.MAP_ARIA' | translate"></div>
+@if (failed()) {
+<div class="map-error" role="alert">
+  <p>{{ 'GAME.MAP_ERROR' | translate }}</p>
+  <button type="button" class="sticker sticker--small" (click)="retry()">{{ 'GAME.MAP_RETRY' | translate }}</button>
+</div>
+}

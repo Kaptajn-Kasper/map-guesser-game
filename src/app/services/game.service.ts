@@ -1,4 +1,5 @@
 import { Injectable, signal, computed } from '@angular/core';
+import type { StyleSpecification } from 'maplibre-gl';
 import { City, Difficulty, RoundCount, RoundResult } from '../models/city.model';
 import { appConfig } from '../app-config';
 import citiesData from '../../assets/data/cities.dk.json';
@@ -75,7 +76,7 @@ export class GameService {
   );
 
   // Fixed style — always use easy (all roads + water)
-  style = computed(() => {
+  style = computed((): StyleSpecification => {
     const style = JSON.parse(JSON.stringify(easyStyle));
     const apiKey = appConfig.mapTilerKey;
     if (style.sources?.openmaptiles?.url) {
