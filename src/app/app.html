@@ -128,6 +128,15 @@
       }
     </div>
 
+    <!-- Required by MapTiler (the logo on the free plan) and OpenStreetMap -->
+    <p class="map-credit">
+      <a href="https://www.maptiler.com" target="_blank" rel="noopener"
+        ><img src="https://api.maptiler.com/resources/logo.svg" alt="MapTiler" width="60" height="18"
+      /></a>
+      <a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a>
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+    </p>
+
     <h2 class="prompt">
       @if (game.gameState() === 'playing') {
       {{ 'GAME.QUESTION' | translate }}

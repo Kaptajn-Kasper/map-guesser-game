@@ -247,6 +247,25 @@ $deep-teal: var(--brand-secondary-dark-teal); // #0c5460
   animation: shake 0.45s ease-in-out;
 }
 
+// Below the map, because the round porthole would clip it in a corner
+.map-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 8px;
+  margin: 0;
+  font-size: 12px;
+
+  a {
+    color: $ink;
+  }
+
+  img {
+    display: block;
+  }
+}
+
 // ── Start ───────────────────────────────────────────────────
 
 .start-screen {
