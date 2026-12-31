@@ -61,7 +61,7 @@
       "type": "line",
       "source": "openmaptiles",
       "source-layer": "transportation",
-      "filter": ["==", "class", "motorway"],
+      "filter": ["in", "class", "motorway", "trunk"],
       "paint": {
         "line-color": "#432b54",
         "line-width": 1.5

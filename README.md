@@ -129,7 +129,7 @@ Difficulty decides which cities are in the pool, by population:
 
 - Easy -- 40,000 and up
 - Medium -- 20,000 to 40,000
-- Hard -- below 20,000
+- Hard -- below 20,000 (only 14 cities, so the longest game is 14 rounds)
 
 ---
 
