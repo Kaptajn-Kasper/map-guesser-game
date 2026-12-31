@@ -4,6 +4,7 @@ import {
   OnDestroy,
   effect,
   input,
+  output,
   signal,
   untracked,
   viewChild,
@@ -28,10 +29,14 @@ export class MapComponent implements OnDestroy {
   /** Shown inside a ~300px round porthole, so a little further out than full screen. */
   zoom = input<number>(11.6);
 
+  /** The city whose map has finished loading. */
+  loaded = output<City>();
+
   failed = signal(false);
 
   private readonly container = viewChild<ElementRef<HTMLElement>>('container');
   private map?: MapLibreMap;
+  private shownCity?: City;
   private shownStyle?: StyleSpecification;
   /** Whether anything has loaded for the current city. If so, a failing tile isn't worth a message. */
   private hasTiles = false;
@@ -61,6 +66,7 @@ export class MapComponent implements OnDestroy {
 
   private show(container: HTMLElement, city: City, style: StyleSpecification, zoom: number): void {
     this.hasTiles = false;
+    this.shownCity = city;
     if (!this.map) {
       this.createMap(container, city, style, zoom);
       return;
@@ -96,6 +102,9 @@ export class MapComponent implements OnDestroy {
       if (event.tile?.state !== 'loaded') return;
       this.hasTiles = true;
       this.failed.set(false);
+    });
+    this.map.on('idle', () => {
+      if (this.shownCity && !this.failed()) this.loaded.emit(this.shownCity);
     });
   }
 

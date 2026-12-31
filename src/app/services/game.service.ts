@@ -20,6 +20,8 @@ export class GameService {
 
   // Current round
   readonly currentCity = signal<City | null>(null);
+  /** Drawn a round ahead, so its map can be loaded in advance. */
+  readonly nextCity = signal<City | null>(null);
   readonly choiceOptions = signal<string[]>([]);
   readonly gameState = signal<RoundState>('playing');
   readonly lastGuess = signal('');
@@ -55,20 +57,20 @@ export class GameService {
     this.bestStreak.set(0);
     this.isNewHighScore.set(false);
     this.highScore.set(this.highScores.get(this.settings.difficulty(), this.totalRounds()));
+    this.nextCity.set(this.drawCity());
     this.screenState.set('playing');
     this.startNewRound();
   }
 
   startNewRound(): void {
-    if (this.isLastRound()) {
+    const city = this.nextCity();
+    if (!city) {
       this.endGame();
       return;
     }
 
-    const played = new Set(this.results().map((r) => r.name));
-    const eligible = this.settings.pool().filter((c) => !played.has(c.name));
-    const city = eligible[Math.floor(this.random() * eligible.length)];
     this.currentCity.set(city);
+    this.nextCity.set(this.playedCount() + 1 < this.totalRounds() ? this.drawCity(city) : null);
     this.gameState.set('playing');
     this.lastGuess.set('');
     this.choiceOptions.set(this.choicesFor(city));
@@ -103,7 +105,15 @@ export class GameService {
   returnToStart(): void {
     this.screenState.set('start');
     this.currentCity.set(null);
+    this.nextCity.set(null);
     this.gameState.set('playing');
+  }
+
+  /** A random city that hasn't been played yet, and isn't the current one. */
+  private drawCity(current?: City): City {
+    const used = new Set([current?.name, ...this.results().map((r) => r.name)]);
+    const eligible = this.settings.pool().filter((c) => !used.has(c.name));
+    return eligible[Math.floor(this.random() * eligible.length)];
   }
 
   /** The city's name and three others from the same pool, in random order. */
