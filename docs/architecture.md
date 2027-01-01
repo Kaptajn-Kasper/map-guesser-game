@@ -8,7 +8,6 @@ The Map Guesser Game shows a map with only roads and water, and players pick whi
 flowchart TB
     browser["<b>Browser</b><br/>Runs the whole game (Angular and MapLibre)<br/>Keeps settings and high scores on the device"]
     maptiler["<b>MapTiler</b><br/>Map data, built on OpenStreetMap"]
-    fonts["<b>Google Fonts</b><br/>The font used in the game"]
     subgraph server["One Hetzner server with Docker"]
         caddy["<b>Caddy</b><br/>Handles HTTPS and sends each address to the right copy"]
         dev["<b>dev</b><br/>For trying out a change<br/>Password required"]
@@ -18,13 +17,12 @@ flowchart TB
     github["<b>GitHub</b><br/>Tests every change, builds the game and releases it"]
 
     browser -->|asks for map data| maptiler
-    browser -->|asks for the font| fonts
     browser -->|asks for the game's files| caddy
     caddy --> dev & preprod & prod
     github -->|new versions| server
 ```
 
-The browser loads the game from the server, then fetches map data directly from MapTiler and draws it with MapLibre, a map library. The font comes from Google Fonts. Both services can therefore see a player's IP address.
+The browser loads the game from the server, then fetches map data directly from MapTiler and draws it with MapLibre, a map library. MapTiler can therefore see a player's IP address. Everything else, including the font, comes from our own server.
 
 ## Inside the app
 
@@ -105,4 +103,4 @@ In [infrastructure](https://github.com/Kaptajn-Kasper/infrastructure):
 | Caddy | `caddy/` |
 | Release pipeline | `.github/workflows/app-pipeline.yml` |
 
-A third repository, [brand-identity](https://github.com/Kaptajn-Kasper/brand-identity), holds the logos, colours and font as a package meant for all apps. The game doesn't use it yet: it has its own copies of the logo and colours, and loads the font from Google Fonts.
+A third repository, [brand-identity](https://github.com/Kaptajn-Kasper/brand-identity), holds the logos, colours and font as a package meant for all apps. The game gets its font, logo, icons and most colours from it. The few colours only the game uses are in [`src/styles.scss`](../src/styles.scss). The package is upgraded by hand: install the newer release URL with `npm install`, which changes `package.json` and `package-lock.json`.

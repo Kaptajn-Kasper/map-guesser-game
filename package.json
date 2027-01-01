@@ -15,6 +15,7 @@
     "@angular/compiler": "^22.3.4",
     "@angular/core": "^22.3.4",
     "@angular/platform-browser": "^22.3.4",
+    "@kaptajn-kasper/brand": "https://github.com/Kaptajn-Kasper/brand-identity/releases/download/v1.1.0/kaptajn-kasper-brand-1.1.0.tgz",
     "@ngx-translate/core": "^17.0.0",
     "canvas-confetti": "^1.9.4",
     "maplibre-gl": "^6.23.1",
