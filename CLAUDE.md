@@ -9,6 +9,7 @@ Angular-based map guessing game. Built and deployed by the shared pipeline in th
 - `src/` — Angular application source
 - `src/app/app-config.ts` — runtime config, read from `window.__APP_CONFIG__` (loaded via `/config.js`)
 - `public/config.example.js` — template for local `public/config.js` (gitignored)
+- `public/` icons — the app's own icon. `icon.svg` is the full drawing, also rendered as `apple-touch-icon.png` (no rounded corners); `favicon.svg` is simplified for small sizes, also rendered as `favicon.ico`
 - `e2e/` — Playwright regression tests; play the game through the UI with a faked MapTiler
 - `Dockerfile` — multi-stage build: Node build, then `nginx-unprivileged` serving on port 8080
 - `docker/40-runtime-config.sh` — writes `/tmp/config.js` from `MAPTILER_KEY` at container start

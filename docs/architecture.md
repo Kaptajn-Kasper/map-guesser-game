@@ -105,4 +105,4 @@ In [infrastructure](https://github.com/Kaptajn-Kasper/infrastructure):
 | Caddy | `caddy/` |
 | Release pipeline | `.github/workflows/app-pipeline.yml` |
 
-A third repository, [brand-identity](https://github.com/Kaptajn-Kasper/brand-identity), holds the logos, colours and font as a package meant for all apps. The game doesn't use it yet: it has its own copies of the logo and colours, and loads the font from Google Fonts.
+A third repository, [brand-identity](https://github.com/Kaptajn-Kasper/brand-identity), holds the logos, colours and font as a package meant for all apps. The game doesn't use it yet: it has its own icon and its own copy of the colours, and loads the font from Google Fonts.
