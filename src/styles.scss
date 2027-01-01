@@ -1,7 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import "maplibre-gl/dist/maplibre-gl.css";
-@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap");
+@import "@kaptajn-kasper/brand/brand.css";
 
 :root {
   /* Primary - Purple palette */
@@ -55,8 +55,7 @@
 body {
   margin: 0;
   padding: 0;
-  font-family: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    sans-serif;
+  font-family: var(--kk-font-family-brand);
   background: #d0b1e3;
   color: var(--brand-text-primary);
 }
