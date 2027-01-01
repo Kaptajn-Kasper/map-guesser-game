@@ -1,4 +1,5 @@
 import { Component, HostListener, computed, effect, inject, signal } from '@angular/core';
+import { color } from '@kaptajn-kasper/brand';
 import { TranslateModule } from '@ngx-translate/core';
 import confetti from 'canvas-confetti';
 import { mapStyle } from '../../components/map/map-style';
@@ -6,7 +7,9 @@ import { MapComponent } from '../../components/map/map.component';
 import { City } from '../../models/city.model';
 import { GameService } from '../../services/game.service';
 
-const BRAND_CONFETTI = ['#d0b1e3', '#abdee5', '#5b426c', '#0099e5', '#8bc6d4', '#9a66bf'];
+const { purple, teal } = color.brand;
+// The hex codes have no fixed colour in the brand package
+const BRAND_CONFETTI = [purple[200], teal[200], purple[700], '#0099e5', '#8bc6d4', '#9a66bf'];
 
 @Component({
   selector: 'app-play-screen',

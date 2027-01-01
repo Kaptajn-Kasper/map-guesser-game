@@ -175,7 +175,7 @@
   box-sizing: border-box;
   border-radius: 50%;
   border: 8px solid $ink;
-  background: #f3ecf7;
+  background: var(--brand-bg-subtle);
   overflow: hidden;
   box-shadow: 8px 8px 0 $deep-teal;
   // Keeps MapLibre's canvas clipped to the circle in Safari

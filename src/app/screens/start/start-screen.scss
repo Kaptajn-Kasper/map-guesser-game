@@ -23,6 +23,18 @@
   height: 100%;
 }
 
+.art-land {
+  fill: var(--brand-bg-subtle);
+}
+
+.art-water {
+  fill: var(--brand-secondary-dark-teal);
+}
+
+.art-roads {
+  stroke: var(--brand-primary-dark);
+}
+
 .start-screen {
   background: var(--brand-secondary-light-blue);
 }

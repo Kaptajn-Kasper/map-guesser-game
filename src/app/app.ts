@@ -1,4 +1,5 @@
 import { Component, effect, inject } from '@angular/core';
+import { color } from '@kaptajn-kasper/brand';
 import { PlayScreen } from './screens/play/play-screen';
 import { ResultsScreen } from './screens/results/results-screen';
 import { StartScreen } from './screens/start/start-screen';
@@ -16,7 +17,7 @@ export class App {
   constructor() {
     // Match the page background to each screen so iOS overscroll blends in
     effect(() => {
-      const bg = this.game.screenState() === 'playing' ? '#cfe7ed' : '#d0b1e3';
+      const bg = this.game.screenState() === 'playing' ? color.brand.slate[100] : color.brand.purple[200];
       document.body.style.background = bg;
       document.documentElement.style.background = bg;
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
