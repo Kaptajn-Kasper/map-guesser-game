@@ -51,7 +51,7 @@ flowchart TB
     start & play & results --> services
 ```
 
-Difficulty means city size, not map detail: easy has the biggest cities and hard the smallest. All four options come from the same difficulty. Settings, language and high scores are saved in the player's browser, so they don't follow the player to another device.
+Difficulty means city size, not map detail: easy has the biggest cities and hard the smallest. All four options come from the same difficulty. The map is bigger on a bigger screen, but always shows the same area of land in the same detail, so the game is equally hard everywhere. Settings, language and high scores are saved in the player's browser, so they don't follow the player to another device.
 
 ## Hosting
 

@@ -1,50 +1,56 @@
 <main class="screen result-screen">
   <div class="column result-column">
-    @if (game.isNewHighScore()) {
-    <span class="tag tag--teal tag--wobble">{{ 'RESULTS.NEW_HIGH_SCORE' | translate }}</span>
-    } @else {
-    <span class="tag tag--white" style="--tilt: -3deg">{{ 'RESULTS.HIGH_SCORE' | translate: { n: game.highScore() } }}</span>
-    }
-
-    <div class="score">
-      <span class="score-big">{{ game.correctCount() }}</span>
-      <span class="score-of">/{{ game.playedCount() }}</span>
-    </div>
-    <h1 class="verdict">{{ verdictKey() | translate }}</h1>
-
-    <div class="stats">
-      <div class="stat" style="--tilt: -1deg">
-        <span class="stat-label">{{ 'RESULTS.BEST_STREAK' | translate }}</span>
-        <span class="stat-value">{{ game.bestStreak() }}</span>
-      </div>
-      <div class="stat" style="--tilt: 1.2deg">
-        <span class="stat-label">{{ 'RESULTS.ACCURACY' | translate }}</span>
-        <span class="stat-value">{{ game.accuracy() }}%</span>
-      </div>
-    </div>
-
-    <div class="result-bar" aria-hidden="true">
-      @for (r of game.results(); track $index) {
-      <span class="result-slot" [class.result-slot--correct]="r.correct"></span>
+    <div class="result-summary">
+      @if (game.isNewHighScore()) {
+      <span class="tag tag--teal tag--wobble">{{ 'RESULTS.NEW_HIGH_SCORE' | translate }}</span>
+      } @else {
+      <span class="tag tag--white" style="--tilt: -3deg">{{ 'RESULTS.HIGH_SCORE' | translate: { n: game.highScore() } }}</span>
       }
+
+      <div class="score">
+        <span class="score-big">{{ game.correctCount() }}</span>
+        <span class="score-of">/{{ game.playedCount() }}</span>
+      </div>
+      <h1 class="verdict" tabindex="-1">{{ verdictKey() | translate }}</h1>
     </div>
 
-    @if (game.missedCities().length > 0) {
-    <div class="missed">
-      <span class="missed-label">{{ 'RESULTS.MISSED' | translate }}</span>
-      @for (name of game.missedCities(); track name) {
-      <span class="missed-city">{{ name }}</span>
+    <div class="result-details">
+      <div class="stats">
+        <div class="stat" style="--tilt: -1deg">
+          <span class="stat-label">{{ 'RESULTS.BEST_STREAK' | translate }}</span>
+          <span class="stat-value">{{ game.bestStreak() }}</span>
+        </div>
+        <div class="stat" style="--tilt: 1.2deg">
+          <span class="stat-label">{{ 'RESULTS.ACCURACY' | translate }}</span>
+          <span class="stat-value">{{ game.accuracy() }}%</span>
+        </div>
+      </div>
+
+      <div class="result-bar" aria-hidden="true">
+        @for (r of game.results(); track $index) {
+        <span class="result-slot" [class.result-slot--correct]="r.correct">
+          <span class="mark" [class.mark--wrong]="!r.correct"></span>
+        </span>
+        }
+      </div>
+
+      @if (game.missedCities().length > 0) {
+      <div class="missed">
+        <span class="missed-label">{{ 'RESULTS.MISSED' | translate }}</span>
+        @for (name of game.missedCities(); track name) {
+        <span class="missed-city">{{ name }}</span>
+        }
+      </div>
       }
-    </div>
-    }
 
-    <div class="result-actions">
-      <button type="button" class="sticker sticker--cta" (click)="game.beginPlaying()">
-        {{ 'RESULTS.PLAY_AGAIN' | translate }}
-      </button>
-      <button type="button" class="sticker sticker--secondary" (click)="game.returnToStart()">
-        {{ 'RESULTS.MAIN_MENU' | translate }}
-      </button>
+      <div class="result-actions">
+        <button type="button" class="sticker sticker--cta" (click)="game.beginPlaying()">
+          {{ 'RESULTS.PLAY_AGAIN' | translate }}
+        </button>
+        <button type="button" class="sticker sticker--secondary" (click)="game.returnToStart()">
+          {{ 'RESULTS.MAIN_MENU' | translate }}
+        </button>
+      </div>
     </div>
   </div>
 </main>
