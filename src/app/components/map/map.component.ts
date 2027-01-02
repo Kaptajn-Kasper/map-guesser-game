@@ -12,6 +12,7 @@ import {
 import { TranslateModule } from '@ngx-translate/core';
 import { Map as MapLibreMap, StyleSpecification, setWorkerUrl } from 'maplibre-gl';
 import { City } from '../../models/city.model';
+import { zoomForSize } from './map-zoom';
 
 // MapLibre reads map data in a separate script, which angular.json copies next to the app
 setWorkerUrl(new URL('maplibre-gl-worker.mjs', document.baseURI).href);
@@ -26,9 +27,6 @@ setWorkerUrl(new URL('maplibre-gl-worker.mjs', document.baseURI).href);
 export class MapComponent implements OnDestroy {
   city = input.required<City | null>();
   style = input.required<StyleSpecification>();
-  /** Shown inside a ~300px round porthole, so a little further out than full screen. */
-  zoom = input<number>(11.6);
-
   /** The city whose map has finished loading. */
   loaded = output<City>();
 
@@ -46,8 +44,7 @@ export class MapComponent implements OnDestroy {
       const container = this.container()?.nativeElement;
       const city = this.city();
       const style = this.style();
-      const zoom = this.zoom();
-      if (container && city) untracked(() => this.show(container, city, style, zoom));
+      if (container && city) untracked(() => this.show(container, city, style));
     });
   }
 
@@ -59,16 +56,17 @@ export class MapComponent implements OnDestroy {
     const container = this.container()?.nativeElement;
     const city = this.city();
     if (!container || !city) return;
+    container.focus({ preventScroll: true }); // The retry button goes away
     this.map?.remove();
     this.map = undefined;
-    this.show(container, city, this.style(), this.zoom());
+    this.show(container, city, this.style());
   }
 
-  private show(container: HTMLElement, city: City, style: StyleSpecification, zoom: number): void {
+  private show(container: HTMLElement, city: City, style: StyleSpecification): void {
     this.hasTiles = false;
     this.shownCity = city;
     if (!this.map) {
-      this.createMap(container, city, style, zoom);
+      this.createMap(container, city, style);
       return;
     }
     if (style !== this.shownStyle) {
@@ -76,10 +74,10 @@ export class MapComponent implements OnDestroy {
       this.map.setStyle(style);
     }
     // No animation: flying there would show the direction and distance
-    this.map.jumpTo({ center: [city.lon, city.lat], zoom });
+    this.map.jumpTo({ center: [city.lon, city.lat], zoom: zoomForSize(container.clientWidth) });
   }
 
-  private createMap(container: HTMLElement, city: City, style: StyleSpecification, zoom: number): void {
+  private createMap(container: HTMLElement, city: City, style: StyleSpecification): void {
     this.failed.set(false);
     this.shownStyle = style;
     container.replaceChildren();
@@ -88,7 +86,7 @@ export class MapComponent implements OnDestroy {
         container,
         style,
         center: [city.lon, city.lat],
-        zoom,
+        zoom: zoomForSize(container.clientWidth),
         interactive: false,
         attributionControl: false, // Shown below the map instead, see play-screen.html
       });
@@ -97,6 +95,8 @@ export class MapComponent implements OnDestroy {
       this.onError(error);
       return;
     }
+    // The window was resized or the phone turned
+    this.map.on('resize', () => this.map?.setZoom(zoomForSize(container.clientWidth)));
     this.map.on('error', (event) => this.onError(event.error));
     this.map.on('sourcedata', (event) => {
       if (event.tile?.state !== 'loaded') return;

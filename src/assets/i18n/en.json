@@ -25,6 +25,7 @@
     "END_GAME": "End game",
     "ROUND": "Round {{i}} of {{n}}",
     "STREAK_ARIA": "Streak: {{n}}",
+    "PROGRESS_ARIA": "Right: {{right}}. Wrong: {{wrong}}.",
     "MAP_ARIA": "A mystery map showing only roads and water",
     "MAP_ERROR": "The map couldn't be loaded.",
     "MAP_RETRY": "Try again",

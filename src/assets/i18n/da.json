@@ -25,6 +25,7 @@
     "END_GAME": "Afslut spil",
     "ROUND": "Runde {{i}} af {{n}}",
     "STREAK_ARIA": "Stime: {{n}}",
+    "PROGRESS_ARIA": "Rigtige: {{right}}. Forkerte: {{wrong}}.",
     "MAP_ARIA": "Et mystisk kort med kun veje og vand",
     "MAP_ERROR": "Kortet kunne ikke indlæses.",
     "MAP_RETRY": "Prøv igen",

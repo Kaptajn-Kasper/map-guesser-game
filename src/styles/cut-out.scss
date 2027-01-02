@@ -19,6 +19,12 @@
   padding-right: max(20px, env(safe-area-inset-right));
 }
 
+// Dark, to stand out from both page colours
+:focus-visible {
+  outline: 3px solid $ink;
+  outline-offset: 3px;
+}
+
 // ── Stickers (buttons) and tags ─────────────────────────────
 
 .sticker {
@@ -43,11 +49,6 @@
   box-shadow: var(--shadow) var(--shadow) 0 $ink;
   transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease;
   -webkit-tap-highlight-color: transparent;
-
-  &:focus-visible {
-    outline: 3px solid var(--brand-accent-blue);
-    outline-offset: 3px;
-  }
 
   &:not(:disabled):active {
     transform: rotate(var(--tilt)) translate(var(--shadow), var(--shadow));
@@ -194,12 +195,21 @@
   }
 }
 
-// ── Small phones ────────────────────────────────────────────
+// ── Right or wrong ──────────────────────────────────────────
 
-@media (max-height: 700px) {
-  .porthole {
-    width: min(260px, 70vw);
-  }
+// A tick or a cross, so that colour isn't the only difference
+.mark {
+  --shape: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 6-7"/></svg>');
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  mask: var(--shape) center / contain no-repeat;
+}
+
+.mark--wrong {
+  --shape: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="black" stroke-width="3" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>');
+  background: var(--brand-error-text);
 }
 
 // ── Motion ──────────────────────────────────────────────────

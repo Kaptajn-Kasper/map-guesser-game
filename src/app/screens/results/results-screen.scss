@@ -10,15 +10,23 @@
 
 .result-column {
   flex: 1;
+  padding-top: max(56px, calc(env(safe-area-inset-top) + 24px));
+}
+
+.result-column,
+.result-summary,
+.result-details {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   gap: 20px;
-  padding-top: max(56px, calc(env(safe-area-inset-top) + 24px));
+}
 
-  > .tag {
-    align-self: flex-start;
-  }
+.result-summary > .tag {
+  align-self: flex-start;
+}
+
+.result-details {
+  flex: 1;
 }
 
 .score {
@@ -86,6 +94,9 @@
 .result-slot {
   flex: 1;
   height: 28px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
   border-radius: 8px;
   border: 2px solid $ink;
   background: var(--brand-error-bg);
@@ -128,8 +139,55 @@
   gap: 14px;
 }
 
-@media (max-height: 700px) {
+@media (max-height: 760px) {
+  .result-screen {
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+  }
+
+  .result-column {
+    padding-top: max(20px, env(safe-area-inset-top));
+  }
+
+  .result-column,
+  .result-summary,
+  .result-details {
+    gap: 14px;
+  }
+
   .score-big {
     font-size: 112px;
+  }
+
+  .stat {
+    padding: 10px 14px;
+  }
+}
+
+// Score on one side, the rest on the other
+@media (min-width: 640px) {
+  .result-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 400px));
+    align-content: center;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(24px, 5vw, 80px);
+    max-width: none;
+    padding-top: max(20px, env(safe-area-inset-top));
+  }
+
+  .result-actions {
+    margin-top: 0;
+  }
+}
+
+// Phones in landscape
+@media (min-width: 640px) and (max-height: 480px) {
+  .result-actions {
+    flex-direction: row;
+
+    .sticker {
+      height: 56px;
+    }
   }
 }

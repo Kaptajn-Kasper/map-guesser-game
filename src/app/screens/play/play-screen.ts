@@ -1,4 +1,14 @@
-import { Component, HostListener, computed, effect, inject, signal } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  afterRenderEffect,
+  computed,
+  effect,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import confetti from 'canvas-confetti';
 import { mapStyle } from '../../components/map/map-style';
@@ -18,6 +28,9 @@ export class PlayScreen {
   readonly game = inject(GameService);
   readonly mapStyle = mapStyle;
   readonly choiceTilts = [-1.5, 1, 1.2, -1];
+
+  private readonly prompt = viewChild.required<ElementRef<HTMLElement>>('prompt');
+  private readonly choices = viewChild.required<ElementRef<HTMLElement>>('choices');
 
   /** The city whose map finished loading most recently. */
   readonly loadedCity = signal<City | null>(null);
@@ -53,6 +66,13 @@ export class PlayScreen {
     effect(() => {
       if (this.game.gameState() === 'correct') this.fireConfetti();
     });
+    // The button just pressed is disabled or gone. Without this, the focus would be lost with it.
+    // Never focus a button here: a held Enter would press it.
+    afterRenderEffect(() => {
+      this.game.currentCity();
+      const target = this.game.gameState() === 'playing' ? this.choices() : this.prompt();
+      target.nativeElement.focus({ preventScroll: true });
+    });
   }
 
   choiceState(option: string): 'idle' | 'correct' | 'wrong' | 'faded' {
@@ -61,6 +81,13 @@ export class PlayScreen {
     if (option === this.game.currentCity()?.name) return 'correct';
     if (option === this.game.lastGuess()) return 'wrong';
     return 'faded';
+  }
+
+  /** Keys 1 to 4 answer, but only with the focus among the answers, so they can't be hit by accident. */
+  onChoiceKey(event: KeyboardEvent): void {
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+    const option = /^[1-4]$/.test(event.key) && this.game.choiceOptions()[Number(event.key) - 1];
+    if (option) this.game.submitGuess(option);
   }
 
   @HostListener('document:keydown.enter', ['$event'])

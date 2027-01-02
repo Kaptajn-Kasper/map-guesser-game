@@ -206,3 +206,74 @@ test('offers a retry when the map cannot be loaded', async ({ page, mapRequests 
   await expect(page.getByText('Kortet kunne ikke indlæses.')).toBeHidden();
   await expect.poll(() => mapRequests.tiles).toContain(tileAt(55.6761, 12.5683, 11)); // København
 });
+
+for (const [name, width, height] of [
+  ['a small phone', 360, 640],
+  ['a phone in landscape', 844, 390],
+  ['a computer', 1440, 900],
+] as const) {
+  test(`fits on ${name} without scrolling`, async ({ page, mapRequests }) => {
+    await page.setViewportSize({ width, height });
+    const wholeScreenFits = async () =>
+      expect
+        .poll(() =>
+          page.evaluate(() => {
+            const { scrollWidth, scrollHeight } = document.documentElement;
+            return scrollWidth <= innerWidth && scrollHeight <= innerHeight;
+          })
+        )
+        .toBe(true);
+    const focusIsKept = () =>
+      expect.poll(() => page.evaluate(() => document.activeElement !== document.body)).toBe(true);
+
+    await expect(button(page, 'Kom så!')).toBeInViewport({ ratio: 0.99 });
+    await wholeScreenFits();
+    await page.getByRole('button', { name: /^10 runder/ }).click(); // 10 → 15
+    await page.getByRole('button', { name: /^15 runder/ }).click(); // 15 → 5
+    await button(page, 'Kom så!').click();
+
+    for (let round = 1; round <= 5; round++) {
+      await expect(page.getByText(`Runde ${round} af 5`)).toBeVisible();
+      await expect(visibleMap(page)).toBeInViewport({ ratio: 0.99 });
+      await focusIsKept();
+      const answers = page.getByRole('group').getByRole('button');
+      await expect(answers).toHaveCount(4);
+      for (const answer of await answers.all()) await expect(answer).toBeInViewport({ ratio: 0.99 });
+      for (const credit of ['MapTiler', '© MapTiler', '© OpenStreetMap contributors']) {
+        await expect(page.getByRole('link', { name: credit, exact: true })).toBeInViewport({ ratio: 0.99 });
+      }
+      await wholeScreenFits();
+
+      // The focus is among the answers, so their numbers work
+      await page.keyboard.press(String(((round - 1) % 4) + 1));
+      await expect(page.getByRole('heading', { name: /^Det er / })).toBeVisible();
+      await focusIsKept();
+      const next = page.getByRole('button', { name: /^(Næste by|Se resultat)/ });
+      await expect(next).toBeInViewport({ ratio: 0.99 });
+      await wholeScreenFits();
+      await next.click();
+    }
+
+    await expect(button(page, 'Igen!')).toBeInViewport({ ratio: 0.99 });
+    await expect(button(page, 'Hovedmenu')).toBeInViewport({ ratio: 0.99 });
+    await focusIsKept();
+    // Bigger maps show the same land in the same detail, so the game is equally hard
+    expect(mapRequests.tiles.filter((t) => t.startsWith('/tile/') && !t.startsWith('/tile/11/'))).toEqual([]);
+
+    await button(page, 'Hovedmenu').click();
+    await expect(button(page, 'Kom så!')).toBeVisible();
+    await focusIsKept();
+  });
+}
+
+test('numbers only answer while the answers have the focus', async ({ page }) => {
+  await button(page, 'Kom så!').click();
+  await button(page, 'Afslut spil').focus();
+  await page.keyboard.press('1');
+  await expect(page.getByText('Hvilken by er det?')).toBeVisible();
+
+  await button(page, 'København').focus();
+  await page.keyboard.press('1');
+  await expect(page.getByText('Det er København!')).toBeVisible();
+  await expect(page.getByText('Runde 1 af 10')).toBeVisible();
+});

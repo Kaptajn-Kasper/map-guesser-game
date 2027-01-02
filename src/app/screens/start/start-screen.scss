@@ -14,7 +14,7 @@
 }
 
 .porthole--start {
-  width: min(240px, 62vw);
+  width: clamp(96px, 100svh - 590px, min(240px, 62vw));
 }
 
 .porthole-art {
@@ -87,12 +87,126 @@
   margin-top: auto;
 }
 
-@media (max-height: 700px) {
+// ── Small phones: a smaller picture, level with the logo ────
+
+@media (max-height: 760px) {
+  .start-top {
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: 20px;
+  }
+
+  .top-row {
+    padding-top: 0;
+    margin-bottom: -44px;
+  }
+
   .porthole--start {
-    width: min(180px, 50vw);
+    width: clamp(96px, 100svh - 500px, 180px);
+  }
+
+  .tag--where {
+    top: auto;
+    bottom: 0;
+  }
+
+  .start-bottom {
+    gap: 12px;
+    padding-top: 20px;
   }
 
   .title {
-    font-size: 44px;
+    font-size: 40px;
+  }
+
+  .start-bottom .sticker--cta {
+    height: 56px;
+  }
+
+  .start-screen {
+    padding-bottom: max(18px, env(safe-area-inset-bottom));
+  }
+}
+
+// ── Picture on one side, the rest on the other ──────────────
+
+@media (min-width: 640px) {
+  .start-screen {
+    flex-direction: row;
+    padding-bottom: 0;
+  }
+
+  .start-top {
+    flex: 0 0 46%;
+    display: flex;
+    border-radius: 0 48px 48px 0;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+
+    .column {
+      max-width: none;
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  .top-row {
+    margin-bottom: 0;
+  }
+
+  .porthole-wrap--start {
+    margin: auto;
+  }
+
+  .porthole--start {
+    width: clamp(140px, min(100svh - 180px, 46vw - 120px), 480px);
+  }
+
+  .tag--where {
+    top: 4px;
+    right: -20px;
+    bottom: auto;
+  }
+
+  .start-bottom {
+    flex: 0 1 480px;
+    margin: 0 auto;
+    justify-content: center;
+    padding-top: max(12px, env(safe-area-inset-top));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .start-bottom .sticker--cta {
+    margin-top: 0;
+  }
+}
+
+// On a big picture the edge curves away from the corner, so the tag moves in
+@media (min-width: 640px) and (min-height: 600px) {
+  .tag--where {
+    top: 5%;
+    right: 6%;
+  }
+}
+
+// Phones in landscape
+@media (min-width: 640px) and (max-height: 480px) {
+  .start-bottom {
+    gap: 10px;
+  }
+
+  // On one line
+  .title {
+    font-size: 36px;
+
+    br {
+      display: none;
+    }
+  }
+
+  .porthole--start {
+    width: clamp(140px, min(100svh - 110px, 46vw - 180px), 280px);
+  }
+
+  .top-row {
+    margin-bottom: -44px;
   }
 }

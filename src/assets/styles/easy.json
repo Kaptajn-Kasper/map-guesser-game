@@ -3,7 +3,8 @@
   "sources": {
     "openmaptiles": {
       "type": "vector",
-      "url": "https://api.maptiler.com/tiles/v3/tiles.json?key={MAPTILER_KEY}"
+      "url": "https://api.maptiler.com/tiles/v3/tiles.json?key={MAPTILER_KEY}",
+      "maxzoom": 11
     }
   },
   "glyphs": "https://api.maptiler.com/fonts/{fontstack}/{range}.pbf?key={MAPTILER_KEY}",
@@ -31,7 +32,7 @@
       "source-layer": "waterway",
       "paint": {
         "line-color": "#0c5460",
-        "line-width": 1
+        "line-width": ["interpolate", ["exponential", 2], ["zoom"], 11.6, 1, 13.6, 4]
       }
     },
     {
@@ -42,7 +43,7 @@
       "filter": ["in", "class", "minor", "service", "track"],
       "paint": {
         "line-color": "#432b54",
-        "line-width": 0.5
+        "line-width": ["interpolate", ["exponential", 2], ["zoom"], 11.6, 0.5, 13.6, 2]
       }
     },
     {
@@ -53,7 +54,7 @@
       "filter": ["in", "class", "primary", "secondary", "tertiary"],
       "paint": {
         "line-color": "#432b54",
-        "line-width": 1
+        "line-width": ["interpolate", ["exponential", 2], ["zoom"], 11.6, 1, 13.6, 4]
       }
     },
     {
@@ -64,7 +65,7 @@
       "filter": ["in", "class", "motorway", "trunk"],
       "paint": {
         "line-color": "#432b54",
-        "line-width": 1.5
+        "line-width": ["interpolate", ["exponential", 2], ["zoom"], 11.6, 1.5, 13.6, 6]
       }
     }
   ]
